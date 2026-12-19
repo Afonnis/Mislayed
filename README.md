@@ -14,8 +14,10 @@ it's fixed.** A small, free Windows tray app for anyone who switches between key
 
 ## Download
 
-**[Download the latest MislayedSetup.exe](https://github.com/Afonnis/Mislayed/releases/latest)**
-(Windows 10 or 11), or with winget:
+**[Get Mislayed from the Microsoft Store](https://apps.microsoft.com/detail/9PL4FXVXJK74)** (Windows 10 or 11) - the easiest way: no
+warnings from Windows, and it updates itself.
+
+Or **[download MislayedSetup.exe](https://github.com/Afonnis/Mislayed/releases/latest)**, or use winget:
 
 ```text
 winget install Afonnis.Mislayed
@@ -24,7 +26,8 @@ winget install Afonnis.Mislayed
 The installer needs no administrator rights. It installs for your user only, can start Mislayed
 with Windows and add a desktop shortcut, and registers a normal uninstaller in "Apps & features".
 
-**Windows may warn about the installer.** Mislayed is not code-signed yet, so SmartScreen says
+**Windows may warn about the installer** (not about the Store version, which Microsoft signs).
+The installer is not code-signed yet, so SmartScreen says
 "Windows protected your PC" - click **More info → Run anyway**. With Smart App Control turned on,
 Windows may block it outright; then right-click the downloaded file → **Properties** → tick
 **Unblock** → OK, and run it again. Every release publishes the installer's SHA256 next to it
