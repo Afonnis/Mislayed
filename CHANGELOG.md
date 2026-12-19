@@ -4,6 +4,12 @@ What changed for people using Mislayed (called LayFlip until 3.0), newest first.
 version are on the [releases page](https://github.com/Afonnis/Mislayed/releases); accuracy numbers come from the benchmark
 described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
 
+## 3.0.1 - 2026-12-19
+
+- Arabic typed on the English layout is fixed as well as before 3.0.0 again:
+  3.0.0 took a few Arabic, Bulgarian, Turkish and other words for Latin abbreviations ("يريد"
+  typed on the English layout reads "dvd") and left them unconverted.
+
 ## 3.0.0 - 2026-12-19
 
 - **LayFlip is now Mislayed.** Another program, for the Mac, was already called LayFlip. Installing
