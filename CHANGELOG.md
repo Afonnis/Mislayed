@@ -4,6 +4,15 @@ What changed for people using Mislayed (called LayFlip until 3.0), newest first.
 version are on the [releases page](https://github.com/Afonnis/Mislayed/releases); accuracy numbers come from the benchmark
 described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
 
+## 3.1.0 - 2026-12-20
+
+- **Russian or Ukrainian is now told apart by the words, not just the letters.** The two languages
+  share every key but three, so "было" and "біло" are one keystroke apart; Mislayed now also knows
+  the 12,000 most common words of each and picks the language of the whole phrase from them.
+  Ukrainian typed on the Russian layout comes out right on the first scroll in 99.7% of sentences
+  (was 94.9%), Russian typed on the Ukrainian layout in 99.6% (was 97.8%) - "её" typed there as
+  "е'" included - and "мама мыла раму" no longer becomes "мама міла раму".
+
 ## 3.0.1 - 2026-12-19
 
 - Arabic typed on the English layout is fixed as well as before 3.0.0 again:

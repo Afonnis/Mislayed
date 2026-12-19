@@ -2,7 +2,8 @@
 
 Mislayed's letter-pattern models (what tells it that "ghbdtn" is Russian "привет" and "hello" is
 English) are counted from sentence collections published by other projects. The counts are built
-into the program; the sentences themselves are not included.
+into the program; the sentences themselves are not included. So are lists of the 10,000 most frequent
+Russian and Ukrainian words, counted from the same sentences, which tell the two languages apart.
 
 - **[Tatoeba](https://tatoeba.org)** sentences, licensed under
   [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) - used for every language.
