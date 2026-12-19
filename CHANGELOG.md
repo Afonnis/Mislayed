@@ -9,9 +9,8 @@ described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
 - **LayFlip is now Mislayed.** Another program, for the Mac, was already called LayFlip. Installing
   Mislayed over LayFlip moves your settings and learned exceptions across, keeps starting with Windows
   and the desktop shortcut if you had them, and removes LayFlip. A new icon to go with the name.
-- **Abbreviations stay as typed:** "HTTP" no longer becomes "РЕЕЗ", nor "brb" "ики" - about a
-  hundred common Latin abbreviations and chat words (HTTP, USB, API, PDF, lol, brb, ok...) are left
-  alone.
+- **Abbreviations stay as typed:** "HTTP" no longer becomes "РЕЕЗ", nor "brb" "ики" - over seventy
+  common Latin abbreviations and chat words (HTTP, USB, PDF, SQL, lol, brb, btw...) are left alone.
 
 ## 2.9.2 - 2026-11-18
 
