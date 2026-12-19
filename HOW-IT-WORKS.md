@@ -1,4 +1,4 @@
-# How LayFlip works
+# How Mislayed works
 
 The user-facing summary is in [README.md](README.md); this page has the details.
 
@@ -58,7 +58,7 @@ conversion, don't offer it automatically again." That word is then left alone by
 future fixes, in any context, until you tell it otherwise: the tray menu's
 "Learned exceptions (N)..." window lists these words and lets you remove any of them
 (select and press Delete, or "Remove all"), after which they get fixed again. The list
-itself is `%APPDATA%\LayFlip\exceptions.txt`.
+itself is `%APPDATA%\Mislayed\exceptions.txt`.
 
 Undoing a cycle step (see above) does **not** teach this - backing out of "let me see
 the other reading" isn't the same as rejecting a fix outright.
@@ -104,7 +104,7 @@ The tray menu itself keeps what is used on the go:
 | **Версия** | Shows the build's version number (also visible in the `.exe`'s own Properties > Details in Explorer). |
 | **Проверить обновления** | Opens the GitHub releases page in your browser - only when you click it. No background checks, ever (see "Privacy" below). |
 
-Settings persist to `%APPDATA%\LayFlip\settings.ini`.
+Settings persist to `%APPDATA%\Mislayed\settings.ini`.
 
 **How the key under `Esc` can be both a modifier and a normal key:** the app swallows
 the key press, and if you release it without scrolling, it replays the character at that
@@ -270,8 +270,8 @@ change is in [CHANGELOG.md](CHANGELOG.md).
 - **The log does not contain your text by default** - only event types and character
   counts (e.g. "Fixed selection (6 -> 6 chars)"). Turn on "Подробный лог" in the settings
   window to log full text content, for debugging a specific conversion problem only.
-- **Log location:** `%LOCALAPPDATA%\LayFlip\layflip.log`, capped at
-  512 KB and rolled over to `layflip.log.old`.
+- **Log location:** `%LOCALAPPDATA%\Mislayed\mislayed.log`, capped at
+  512 KB and rolled over to `mislayed.log.old`.
 - **Clipboard writes are tagged to opt out of clipboard history, Cloud Clipboard
   roaming, and most third-party clipboard managers** (`CanIncludeInClipboardHistory`,
   `CanUploadToCloudClipboard`, `ExcludeClipboardContentFromMonitorProcessing`) - this

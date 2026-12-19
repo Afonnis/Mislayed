@@ -1,6 +1,6 @@
 # Third-party material
 
-LayFlip's letter-pattern models (what tells it that "ghbdtn" is Russian "привет" and "hello" is
+Mislayed's letter-pattern models (what tells it that "ghbdtn" is Russian "привет" and "hello" is
 English) are counted from sentence collections published by other projects. The counts are built
 into the program; the sentences themselves are not included.
 

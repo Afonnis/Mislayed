@@ -50,15 +50,15 @@ clipboard writes are something you chose to keep around.
 
 ## What is logged, and where
 
-By default, the log (`%LOCALAPPDATA%\LayFlip\layflip.log`) records only
+By default, the log (`%LOCALAPPDATA%\Mislayed\mislayed.log`) records only
 event types and character counts - e.g. `Fixed selection (6 -> 6 chars)` - never the
 actual text. A "Подробный лог" (verbose logging) option exists in the tray menu for
 debugging a specific conversion problem; turning it on logs full text content to that
 same local file until turned back off. The log file is local only, capped at 512 KB
-with one rollover (`layflip.log.old`), and is never transmitted anywhere.
+with one rollover (`mislayed.log.old`), and is never transmitted anywhere.
 
-Settings (`%APPDATA%\LayFlip\settings.ini`) and the list of words you've
-told the app never to "fix" again (`%APPDATA%\LayFlip\exceptions.txt`) are
+Settings (`%APPDATA%\Mislayed\settings.ini`) and the list of words you've
+told the app never to "fix" again (`%APPDATA%\Mislayed\exceptions.txt`) are
 plain local files, never transmitted.
 
 ## What this app does not do
@@ -108,6 +108,6 @@ This covers the app's own behavior as shipped. It does not cover:
 
 This is a small independent product without a formal disclosure program. If you find a genuine security issue (not just "AV flagged
 it" - see above), please open an issue at
-https://github.com/Afonnis/LayFlip/issues with enough detail to reproduce it, or
+https://github.com/Afonnis/Mislayed/issues with enough detail to reproduce it, or
 reach the maintainer directly if the issue should not be public before a fix is
 available.

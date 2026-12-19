@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LayFlip — fixes text typed in the wrong keyboard layout</title>
+<title>Mislayed — fixes text typed in the wrong keyboard layout</title>
 <meta name="description" content="Select it, hold the key under Esc and scroll up - text typed in the wrong keyboard layout is fixed. Free-for-personal-use Windows app, 38 languages, nothing sent anywhere.">
 <link rel="alternate" hreflang="ru" href="../">
 <link rel="alternate" hreflang="en" href="./">
@@ -124,13 +124,13 @@
 <body>
 
 <header class="site wrap">
-  <img src="../assets/app-icon.png" alt="LayFlip">
-  <span class="name">LayFlip</span>
+  <img src="../assets/app-icon.png" alt="Mislayed">
+  <span class="name">Mislayed</span>
   <nav>
     <a href="#trust">Trust</a>
     <a href="#faq">FAQ</a>
     <a href="#limits">Limits</a>
-    <a href="https://github.com/Afonnis/LayFlip">GitHub</a>
+    <a href="https://github.com/Afonnis/Mislayed">GitHub</a>
     <a href="../" lang="ru">Русский</a>
   </nav>
 </header>
@@ -147,19 +147,19 @@
   <p class="reassure">A short press still types the key as usual — the gesture only reacts to holding it while scrolling.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://github.com/Afonnis/LayFlip/releases/latest">
-      Download for Windows <small>· version 2.9.2</small>
+    <a class="btn primary" href="https://github.com/Afonnis/Mislayed/releases/latest">
+      Download for Windows <small>· version 3.0.0</small>
     </a>
-    <a class="btn ghost" href="https://github.com/Afonnis/LayFlip/blob/main/PRIVACY.md">What it reads and stores</a>
+    <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">What it reads and stores</a>
   </div>
   <p class="meta-line">
     Installer (.exe), ~1 MB, Windows 10 and 11, no administrator rights needed. Every release publishes
-    its SHA-256 (<code>LayFlipSetup.exe.sha256</code>). Or with winget:
-    <code>winget install Afonnis.LayFlip</code>
+    its SHA-256 (<code>MislayedSetup.exe.sha256</code>). Or with winget:
+    <code>winget install Afonnis.Mislayed</code>
   </p>
 
   <div class="stage" style="max-width:800px;padding:16px">
-    <img src="../assets/demo.gif" alt="LayFlip fixing &quot;Ghbdtn, rfr ltkf?&quot; into &quot;Привет, как дела?&quot; and &quot;руддщ цщкдв&quot; into &quot;hello world&quot;" style="width:100%;border-radius:8px;display:block">
+    <img src="../assets/demo.gif" alt="Mislayed fixing &quot;Ghbdtn, rfr ltkf?&quot; into &quot;Привет, как дела?&quot; and &quot;руддщ цщкдв&quot; into &quot;hello world&quot;" style="width:100%;border-radius:8px;display:block">
   </div>
 </div>
 
@@ -169,7 +169,7 @@
     <div class="card">
       <span class="badge">Verifiable</span>
       <h3>Works on your computer only</h3>
-      <p>Check it yourself: block the program in Windows Firewall or watch its connections in Resource Monitor — there are none, and it works the same. What it reads and stores is spelled out in the <a href="https://github.com/Afonnis/LayFlip/blob/main/PRIVACY.md">privacy notes</a>.</p>
+      <p>Check it yourself: block the program in Windows Firewall or watch its connections in Resource Monitor — there are none, and it works the same. What it reads and stores is spelled out in the <a href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">privacy notes</a>.</p>
     </div>
     <div class="card">
       <span class="badge">Local</span>
@@ -186,7 +186,7 @@
   <div class="card" style="margin-top:16px;">
     <h3>How it physically works (the hook)</h3>
     <p>
-      LayFlip installs low-level keyboard and mouse-wheel hooks (<code>WH_KEYBOARD_LL</code>/<code>WH_MOUSE_LL</code>) —
+      Mislayed installs low-level keyboard and mouse-wheel hooks (<code>WH_KEYBOARD_LL</code>/<code>WH_MOUSE_LL</code>) —
       the same Windows mechanism layout switchers and clipboard managers use. The hook only looks at which
       physical key is held and when the wheel turns, to recognise the gesture; it does not read or store the
       rest of your typing. The text itself reaches the program only at the moment of the gesture, by copying
@@ -199,12 +199,12 @@
 <section id="limits" class="limits wrap">
   <h2>Limits (stated plainly)</h2>
   <ul>
-    <li><b>No dictionary.</b> LayFlip does not keep a list of "real words". It uses a statistical letter model
+    <li><b>No dictionary.</b> Mislayed does not keep a list of "real words". It uses a statistical letter model
       (how likely each letter is after the two before it, in each of 38 languages) and looks at the phrase as a
       whole. That is fast and needs no word lists, but it is occasionally wrong — most often between Russian and
       Ukrainian, which share nearly every key; then a second scroll switches the whole phrase to the other one.</li>
     <li><b>Undo is always at hand.</b> If a fix was wrong, scrolling down (or Ctrl+Z) puts the original back at once,
-      and LayFlip remembers to leave that word alone from then on.</li>
+      and Mislayed remembers to leave that word alone from then on.</li>
     <li><b>A choice, not a guess, for genuinely ambiguous words.</b> When the model cannot pick between two
       readings with confidence, it does not guess: one more scroll shows the other one.</li>
     <li><b>Letters typed with AltGr</b> (Polish ą, Latvian ā, Kyrgyz ң) have no key on a Russian or English
@@ -238,8 +238,8 @@
   <details>
     <summary>Does it need administrator rights?</summary>
     <p>No, it installs for the current user only. The one exception: if the window you paste into runs as
-      administrator, LayFlip has to run as administrator too — Windows does not let a normal app paste into an
-      elevated one. LayFlip shows a notification when that happens.</p>
+      administrator, Mislayed has to run as administrator too — Windows does not let a normal app paste into an
+      elevated one. Mislayed shows a notification when that happens.</p>
   </details>
   <details>
     <summary>Can it see what I type?</summary>
@@ -255,9 +255,9 @@
 </section>
 
 <footer class="wrap">
-  <p>LayFlip · free for personal use · <a href="https://github.com/Afonnis/LayFlip/blob/main/LICENSE">license</a> ·
-    <a href="https://github.com/Afonnis/LayFlip">GitHub</a> ·
-    <a href="https://github.com/Afonnis/LayFlip/security/policy">security policy</a> ·
+  <p>Mislayed · free for personal use · <a href="https://github.com/Afonnis/Mislayed/blob/main/LICENSE">license</a> ·
+    <a href="https://github.com/Afonnis/Mislayed">GitHub</a> ·
+    <a href="https://github.com/Afonnis/Mislayed/security/policy">security policy</a> ·
     <a href="mailto:andreyka1afonnis@gmail.com">commercial license: andreyka1afonnis@gmail.com</a> ·
     <a href="../" lang="ru">по-русски</a>
   </p>

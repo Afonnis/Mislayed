@@ -1,10 +1,10 @@
-# LayFlip
+# Mislayed
 
 **Typed a whole sentence in the wrong keyboard layout? Select it, hold one key, scroll the wheel -
 it's fixed.** A small, free Windows tray app for anyone who switches between keyboard layouts:
 `Ghbdtn, rfr ltkf?` becomes `Привет, как дела?`, `руддщ цщкдв` becomes `hello world`.
 
-![LayFlip fixing "Ghbdtn, rfr ltkf?" into "Привет, как дела?" and "руддщ цщкдв" into "hello world"](docs/assets/demo.gif)
+![Mislayed fixing "Ghbdtn, rfr ltkf?" into "Привет, как дела?" and "руддщ цщкдв" into "hello world"](docs/assets/demo.gif)
 
 - Works in any app - browsers, messengers, Word, Notepad, IDEs.
 - 38 languages, from Russian, Ukrainian and Kazakh to German, French, Greek, Hebrew, Arabic,
@@ -14,21 +14,21 @@ it's fixed.** A small, free Windows tray app for anyone who switches between key
 
 ## Download
 
-**[Download the latest LayFlipSetup.exe](https://github.com/Afonnis/LayFlip/releases/latest)**
+**[Download the latest MislayedSetup.exe](https://github.com/Afonnis/Mislayed/releases/latest)**
 (Windows 10 or 11), or with winget:
 
 ```text
-winget install Afonnis.LayFlip
+winget install Afonnis.Mislayed
 ```
 
-The installer needs no administrator rights. It installs for your user only, can start LayFlip
+The installer needs no administrator rights. It installs for your user only, can start Mislayed
 with Windows and add a desktop shortcut, and registers a normal uninstaller in "Apps & features".
 
-**Windows may warn about the installer.** LayFlip is not code-signed yet, so SmartScreen says
+**Windows may warn about the installer.** Mislayed is not code-signed yet, so SmartScreen says
 "Windows protected your PC" - click **More info → Run anyway**. With Smart App Control turned on,
 Windows may block it outright; then right-click the downloaded file → **Properties** → tick
 **Unblock** → OK, and run it again. Every release publishes the installer's SHA256 next to it
-(`LayFlipSetup.exe.sha256`), so you can check the file is the one built from this repository.
+(`MislayedSetup.exe.sha256`), so you can check the file is the one built from this repository.
 
 ## How to use
 
@@ -41,11 +41,11 @@ key under Esc + wheel up    -> fix the selected text
 key under Esc + wheel down  -> undo the last fix
 ```
 
-LayFlip copies the selection, fixes it, pastes it back and restores whatever was on your clipboard.
+Mislayed copies the selection, fixes it, pastes it back and restores whatever was on your clipboard.
 It also switches your keyboard layout to the language it fixed into, so you can keep typing.
 
 - **Changed something that was fine?** Hold the key and scroll **down** to put the original back
-  (within 30 seconds). LayFlip remembers that word and won't "fix" it again.
+  (within 30 seconds). Mislayed remembers that word and won't "fix" it again.
 - **Not sure which language it should be?** Some words read fine in two languages (Russian or
   Ukrainian, say). Scroll up once more, without letting go of the key, to get the other reading.
 - **Still want to type the key itself?** Just press and release it - `ё` or `` ` `` is typed as
@@ -59,7 +59,7 @@ program), in fullscreen games and videos, and in password fields.
 
 Right-click the tray icon → **Settings...** (or double-click the icon):
 
-![LayFlip settings window](docs/assets/settings.png)
+![Mislayed settings window](docs/assets/settings.png)
 
 - interface language (English, Russian, Ukrainian, or the same as Windows);
 - start with Windows;
@@ -73,7 +73,7 @@ the program you were just in.
 
 ## Languages
 
-LayFlip converts between the keyboard layouts installed in Windows (Settings → Time & language →
+Mislayed converts between the keyboard layouts installed in Windows (Settings → Time & language →
 Language & region), so add the languages you type in there. It knows the letters of these
 languages well enough to tell real text from layout mix-ups:
 
@@ -90,42 +90,42 @@ mistake in at most 0.1% of sentences. Per-language numbers and how they are meas
 
 ## Privacy
 
-- **Nothing leaves your computer.** LayFlip makes no network connections. "Check for updates" and
+- **Nothing leaves your computer.** Mislayed makes no network connections. "Check for updates" and
   "Report a problem" in the tray menu open a page in your browser, only when you click them - a
   problem report is sent only if you press Submit in that form (see [PRIVACY.md](PRIVACY.md)).
-- **Your text is not logged.** The log (`%LOCALAPPDATA%\LayFlip\layflip.log`) records only what
+- **Your text is not logged.** The log (`%LOCALAPPDATA%\Mislayed\mislayed.log`) records only what
   happened and how many characters, unless you turn on the detailed log yourself.
-- **Your clipboard is put back** after every fix, and LayFlip's own clipboard writes are kept out
+- **Your clipboard is put back** after every fix, and Mislayed's own clipboard writes are kept out
   of Windows clipboard history and cloud clipboard sync.
 - It needs a keyboard and mouse hook to notice the gesture; [SECURITY.md](SECURITY.md) explains
   exactly what it does and does not do with your input.
 
 ## Questions
 
-**Nothing happens in some program.** If that program runs as administrator, LayFlip has to run as
-administrator too - Windows does not let a normal app paste into an elevated one (LayFlip shows a
+**Nothing happens in some program.** If that program runs as administrator, Mislayed has to run as
+administrator too - Windows does not let a normal app paste into an elevated one (Mislayed shows a
 notification when this happens). In Remote Desktop the gesture is off by default.
 
 **It changed a correct word.** Scroll down to undo - the word goes onto the exceptions list and is
 left alone from then on. Remove it from **Settings → Learned exceptions** if you change your mind.
 
-**How do I uninstall it?** Windows Settings → Apps → Installed apps → LayFlip → Uninstall. Tick
+**How do I uninstall it?** Windows Settings → Apps → Installed apps → Mislayed → Uninstall. Tick
 the box in the uninstaller to delete your settings and learned exceptions too; otherwise they stay
-in `%APPDATA%\LayFlip`.
+in `%APPDATA%\Mislayed`.
 
-**It used to be called Layout Fixer Desktop.** Installing LayFlip over it moves your settings and
-exceptions across and removes the old program.
+**It used to be called LayFlip (and before that, Layout Fixer Desktop).** Installing Mislayed over
+either moves your settings and exceptions across and removes the old program.
 
 ## More
 
 - [How it works](HOW-IT-WORKS.md) - how it decides what to change, and accuracy per language.
 - [Privacy](PRIVACY.md) - what it reads, what it stores, and what it never does.
 - [Security](SECURITY.md) - the hooks, the clipboard, and how to report a problem.
-- [What changed in each version](CHANGELOG.md) and [all releases](https://github.com/Afonnis/LayFlip/releases).
+- [What changed in each version](CHANGELOG.md) and [all releases](https://github.com/Afonnis/Mislayed/releases).
 
 ## License
 
-Free for personal, non-commercial use. Using LayFlip for work - a business, an employer, clients -
+Free for personal, non-commercial use. Using Mislayed for work - a business, an employer, clients -
 needs a commercial license; you can try it for 30 days first. The full text is in
 [LICENSE](LICENSE) ([по-русски](LICENSE.ru.txt)). Versions released before 17 October 2026 were
 published under the MIT License.

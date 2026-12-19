@@ -1,8 +1,17 @@
 # Changelog
 
-What changed for people using LayFlip, newest first. Installers for every version are on the
-[releases page](https://github.com/Afonnis/LayFlip/releases); accuracy numbers come from the benchmark
+What changed for people using Mislayed (called LayFlip until 3.0), newest first. Installers for every
+version are on the [releases page](https://github.com/Afonnis/Mislayed/releases); accuracy numbers come from the benchmark
 described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
+
+## 3.0.0 - 2026-12-19
+
+- **LayFlip is now Mislayed.** Another program, for the Mac, was already called LayFlip. Installing
+  Mislayed over LayFlip moves your settings and learned exceptions across, keeps starting with Windows
+  and the desktop shortcut if you had them, and removes LayFlip. A new icon to go with the name.
+- **Abbreviations stay as typed:** "HTTP" no longer becomes "РЕЕЗ", nor "brb" "ики" - about a
+  hundred common Latin abbreviations and chat words (HTTP, USB, API, PDF, lol, brb, ok...) are left
+  alone.
 
 ## 2.9.2 - 2026-11-18
 

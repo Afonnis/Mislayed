@@ -1,6 +1,6 @@
 # Privacy
 
-LayFlip works on your computer only. It has no account, no server, no telemetry and no crash
+Mislayed works on your computer only. It has no account, no server, no telemetry and no crash
 reporting, and it never sends your text, your keystrokes or anything else anywhere.
 
 ## What it reads, and when
@@ -21,9 +21,9 @@ reporting, and it never sends your text, your keystrokes or anything else anywhe
 
 On your computer only, in your user profile:
 
-- `%APPDATA%\LayFlip\settings.ini` - your settings.
-- `%APPDATA%\LayFlip\exceptions.txt` - words you told it not to change again.
-- `%LOCALAPPDATA%\LayFlip\layflip.log` - a log with event types and character counts, never the
+- `%APPDATA%\Mislayed\settings.ini` - your settings.
+- `%APPDATA%\Mislayed\exceptions.txt` - words you told it not to change again.
+- `%LOCALAPPDATA%\Mislayed\mislayed.log` - a log with event types and character counts, never the
   text itself, unless you turn on the verbose log in the settings; it is limited to 512 KB.
 
 Uninstalling removes the program and its shortcuts. The files above stay until you delete them.
@@ -37,13 +37,13 @@ blocking the program changes nothing about how it works.
 ## Problem reports
 
 "Report a problem" in the tray menu opens a window with what the last gesture was given and what it
-made of it. LayFlip keeps those two texts in memory only, until the next gesture; they are never
+made of it. Mislayed keeps those two texts in memory only, until the next gesture; they are never
 written to disk. You can change or clear every field. Nothing is sent from that window: "Open the
 form" opens a Google Form in your browser with the fields filled in, and only if you press Submit
 there does the report reach the author (Google stores the answers; its privacy policy applies). The
-report also carries the LayFlip version, the Windows version and the list of installed keyboard
+report also carries the Mislayed version, the Windows version and the list of installed keyboard
 layouts. "Copy" puts the same report on the clipboard instead, to send by mail.
 
 ## Contact
 
-Questions about privacy: write to andreyka1afonnis@gmail.com or open an issue at https://github.com/Afonnis/LayFlip/issues.
+Questions about privacy: write to andreyka1afonnis@gmail.com or open an issue at https://github.com/Afonnis/Mislayed/issues.
