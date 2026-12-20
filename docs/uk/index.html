@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mislayed — виправляє текст, набраний не в тій розкладці</title>
+<meta name="description" content="Виділіть, затисніть клавішу під Esc і прокрутіть угору. Униз — повернути. Безкоштовна для особистого використання утиліта для Windows: 38 мов, без надсилання тексту будь-куди.">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="ru" href="../">
+<link rel="alternate" hreflang="uk" href="./">
+<link rel="icon" href="../assets/app-icon.png">
+<style>
+  :root {
+    --bg: #0f1420;
+    --bg-soft: #161d2e;
+    --card: #1b2436;
+    --border: #2a3550;
+    --text: #e8ecf5;
+    --muted: #9aa7c2;
+    --accent: #5b8cff;
+    --accent-2: #ffd166;
+    --good: #5fd98a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.site {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 0;
+  }
+  header.site img { width: 36px; height: 36px; border-radius: 8px; }
+  header.site .name { font-weight: 700; }
+  header.site nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  header.site nav a { color: var(--muted); text-decoration: none; }
+  header.site nav a:hover { color: var(--text); }
+
+  .hero { padding: 48px 0 32px; text-align: center; }
+  .hero img.logo { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(91,140,255,.25); }
+  h1 { font-size: 2.1rem; margin: 22px 0 10px; }
+  .tagline {
+    font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 22px;
+  }
+  .mechanic {
+    display: inline-block; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 22px; font-size: 1.05rem; font-weight: 600;
+  }
+  .mechanic .down { color: var(--muted); font-weight: 400; }
+  .reassure { margin-top: 10px; color: var(--muted); font-size: .92rem; }
+
+  .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--border);
+  }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn.ghost { color: var(--text); }
+  .btn small { font-weight: 400; opacity: .85; }
+  .meta-line { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+
+  /* Gesture animation */
+  .stage {
+    margin: 40px auto 0; max-width: 520px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+  }
+  .stage-text {
+    font-family: Consolas, Menlo, monospace; font-size: 1.3rem; text-align: center;
+    padding: 10px; border-radius: 8px; background: var(--bg-soft);
+    position: relative;
+  }
+  .stage-text .before { animation: fadeStep1 4s infinite; }
+  .stage-text .after  { animation: fadeStep2 4s infinite; opacity: 0; position: absolute; left: 0; right: 0; top: 10px; }
+  @keyframes fadeStep1 { 0%,55% { opacity: 1; } 65%,100% { opacity: 0; } }
+  @keyframes fadeStep2 { 0%,55% { opacity: 0; } 70%,100% { opacity: 1; } }
+  .gesture-icons {
+    display: flex; justify-content: center; gap: 28px; margin-top: 18px; color: var(--muted); font-size: .85rem;
+  }
+  .gesture-icons .step { text-align: center; }
+  .gesture-icons .emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; animation: pulse 4s infinite; }
+  @keyframes pulse { 0%,30%{opacity:.35} 35%,55%{opacity:1} 60%,100%{opacity:.35} }
+
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.5rem; margin-bottom: 18px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+  .card .badge { display: inline-block; font-size: .75rem; color: var(--good); border: 1px solid var(--good); border-radius: 999px; padding: 2px 8px; margin-bottom: 8px; }
+
+  table.cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  table.cmp th, table.cmp td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.cmp th { color: var(--muted); font-weight: 600; }
+  table.cmp td.yes { color: var(--good); }
+  table.cmp td.no { color: var(--muted); }
+  .scroll-x { overflow-x: auto; }
+
+  .faq details {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+
+  .limits ul { color: var(--muted); padding-left: 20px; }
+  .limits li { margin-bottom: 8px; }
+  .numbers { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px; }
+  .numbers .n { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: .88rem; }
+  .numbers .n b { display: block; font-size: 1.15rem; color: var(--text); }
+
+  /* Try-it box (assets/demo.js) */
+  .tryit textarea {
+    width: 100%; min-height: 96px; resize: vertical; font-family: Consolas, Menlo, monospace; font-size: 1.25rem;
+    background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .tryit textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tryit-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .tryit .hint, .tryit .note { color: var(--muted); font-size: .9rem; }
+  .tryit .note { margin: 12px 0 0; }
+  button.btn { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  button.btn.primary { background: var(--accent); }
+  .store-badge { display: inline-flex; align-items: center; }
+  .store-badge img { height: 52px; width: auto; display: block; }
+
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: .85rem; text-align: center; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <img src="../assets/app-icon.png" alt="Mislayed">
+  <span class="name">Mislayed</span>
+  <nav>
+    <a href="#try">Спробувати</a>
+    <a href="#trust">Довіра</a>
+    <a href="#faq">FAQ</a>
+    <a href="#limits">Обмеження</a>
+    <a href="https://github.com/Afonnis/Mislayed">GitHub</a>
+    <a href="../" lang="ru">Русский</a>
+    <a href="../en/" lang="en">English</a>
+  </nav>
+</header>
+
+<div class="hero wrap">
+  <img class="logo" src="../assets/app-icon.png" alt="">
+  <h1>Виправляє текст, набраний не в тій розкладці</h1>
+  <p class="tagline">Безкоштовно для особистого використання, для Windows. Працює з українською, російською, білоруською та англійською розкладками, а також з болгарською, сербською, македонською, татарською, казахською, киргизькою, монгольською, грецькою, німецькою, французькою, іспанською, італійською, португальською, польською, чеською, словацькою, нідерландською, шведською, данською, норвезькою, фінською, угорською, румунською, литовською, латиською, естонською, ісландською, хорватською, турецькою, івритом, арабською, перською, вірменською та грузинською.</p>
+
+  <div class="mechanic">
+    Виділіть, затисніть клавішу під <code>Esc</code> і прокрутіть угору.
+    <span class="down">Униз — повернути.</span>
+  </div>
+  <p class="reassure">Коротке натискання друкує символ як зазвичай — жест спрацьовує лише на утримання з прокруткою.</p>
+
+  <div class="cta">
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9PL4FXVXJK74?mode=direct"><img src="../assets/store-badge-uk.svg" alt="Завантажити з Microsoft Store" width="191" height="52"></a>
+    <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/releases/latest">Інсталятор (.exe) <small>· версія 3.1.0</small></a>
+    <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">Що програма читає і зберігає</a>
+  </div>
+  <p class="meta-line">
+    З Microsoft Store — без попереджень Windows, оновлюється сама. Інсталятор (.exe), ~1 МБ,
+    Windows 10 і 11, без прав адміністратора; поруч із кожним релізом
+    опубліковано його SHA-256 (<code>MislayedSetup.exe.sha256</code>). Або через winget:
+    <code>winget install Afonnis.Mislayed</code>
+  </p>
+
+  <div class="stage" style="max-width:800px;padding:16px">
+    <img src="../assets/demo.gif" alt="Mislayed виправляє «Ghbdtn, rfr ltkf?» на «Привет, как дела?» і «руддщ цщкдв» на «hello world»" style="width:100%;border-radius:8px;display:block">
+  </div>
+</div>
+
+<section id="try" class="wrap">
+  <h2>Спробуйте просто тут</h2>
+  <div class="tryit card">
+    <textarea spellcheck="false" aria-label="Текст для виправлення" placeholder="Наберіть, наприклад: Ghbdsn, zr cghfdb?"></textarea>
+    <div class="tryit-actions">
+      <button type="button" class="btn primary" data-fix>Виправити</button>
+      <button type="button" class="btn ghost" data-undo>Повернути</button>
+      <span class="hint">або затисніть клавішу під <code>Esc</code> і прокрутіть коліщатко просто в полі — як у програмі</span>
+    </div>
+    <p class="note">Спрощене демо: лише українська, російська та англійська і лише часті слова. Програма знає 38 мов і розбирає будь-які слова.</p>
+  </div>
+</section>
+
+<section id="trust" class="wrap">
+  <h2>Чому можна довіряти</h2>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge">Можна перевірити</span>
+      <h3>Працює лише на вашому комп'ютері</h3>
+      <p>Перевірте самі: заблокуйте програму в брандмауері Windows або подивіться її з'єднання в «Моніторі ресурсів» — їх немає, і працювати вона від цього не перестане. Що вона читає і що зберігає, описано в <a href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">політиці конфіденційності</a>.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Локально</span>
+      <h3>Нічого не записує і не надсилає</h3>
+      <p>Програма сама не виходить у мережу. «Повідомити про помилку» відкриває сторінку в браузері лише за вашим кліком, а звіт надходить, тільки якщо ви самі натиснете «Надіслати» у формі. Жодних фонових перевірок, телеметрії чи історії набраного тексту «про всяк випадок».</p>
+    </div>
+    <div class="card">
+      <span class="badge">Перевірено Microsoft</span>
+      <h3>Версія з Microsoft Store підписана</h3>
+      <p>Перед публікацією Microsoft перевірив програму й підписав її своїм підписом: Windows встановлює її без попереджень і оновлює сама. Інсталятор з GitHub поки без підпису — SmartScreen може попередити про невідомого видавця («Докладніше» → «Усе одно запустити»), а його контрольна сума публікується поруч із ним на сторінці релізу.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>Як це фізично працює (хук)</h3>
+    <p>
+      Програма ставить низькорівневий перехоплювач клавіатури й коліщатка миші (<code>WH_KEYBOARD_LL</code>/<code>WH_MOUSE_LL</code>) —
+      той самий системний механізм, яким користуються перемикачі розкладок і менеджери буфера обміну.
+      Перехоплювач дивиться лише на те, яку фізичну клавішу натиснуто і коли крутиться коліщатко, щоб
+      розпізнати жест «утримав клавішу + прокрутив» — він не читає й не зберігає решту введення. Сам текст програма
+      отримує лише в момент жесту, через виділення та копіювання, обробляє його в пам'яті й одразу
+      вставляє назад; буфер обміну після цього повертається в той стан, у якому був до жесту.
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Порівняння зі схожими програмами</h2>
+  <div class="scroll-x">
+  <table class="cmp">
+    <tr><th></th><th>Mislayed</th><th>Punto Switcher</th><th>Caramba Switcher</th></tr>
+    <tr><td>Мови</td><td class="yes">38, за встановленими розкладками</td><td>EN / RU / UK і ще ~10</td><td>EN / RU (UK — не завжди)</td></tr>
+    <tr><td>Фонова телеметрія / перевірка оновлень</td><td class="yes">Сама в мережу не виходить; оновлення — через Microsoft Store</td><td class="no">Є автооновлення</td><td class="no">Є автооновлення</td></tr>
+    <tr><td>Історія набраного тексту («щоденник»)</td><td class="yes">Немає</td><td class="no">Є (за бажанням)</td><td class="yes">Немає</td></tr>
+    <tr><td>Вибір між варіантами для неоднозначних слів</td><td class="yes">Так, прокруткою</td><td class="no">Ні</td><td class="no">Ні</td></tr>
+    <tr><td>Виправлення випадкового Caps Lock</td><td class="yes">Так</td><td class="no">Ні</td><td class="yes">Так</td></tr>
+    <tr><td>Метод розпізнавання</td><td>Модель літер для 38 мов + часті слова (укр/рос) + контекст фрази</td><td>Словник</td><td>Словник + власні правила</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="limits" class="limits wrap">
+  <h2>Обмеження (чесно, не замовчуємо)</h2>
+  <ul>
+    <li><b>Модель літер, а не словник усіх слів.</b> Для кожної з 38 мов програма знає, наскільки ймовірна
+      кожна літера після двох попередніх, і дивиться на фразу цілком; для української та російської вона ще знає
+      близько 12 000 найчастіших слів кожної — за ними й розрізняє дві мови, які ділять майже всі клавіші.
+      Зрідка вона все ж помиляється; тоді друга прокрутка перемикає всю фразу на інший варіант.</li>
+    <li><b>Скасування завжди під рукою.</b> Якщо виправлення виявилося хибним — прокрутка вниз (або Ctrl+Z) миттєво
+      повертає початковий текст і запам'ятовує, що це слово більше не варто чіпати.</li>
+    <li><b>Для справді неоднозначних слів — вибір, а не вгадування.</b> Коли модель не може впевнено
+      обрати між двома прочитаннями, програма не вгадує: друга прокрутка поспіль показує інший варіант.</li>
+  </ul>
+  <div class="numbers">
+    <div class="n"><b>99,7%</b>українських фраз, набраних у російській розкладці, виправлено повністю з першого разу (тест на ~1960 фразах)</div>
+    <div class="n"><b>99,1%</b>українських фраз в англійській розкладці виправлено з першого разу, 99,4% — з другого (тест на ~1960 фразах)</div>
+    <div class="n"><b>99,6%</b>російських фраз в англійській розкладці — і стільки ж російських в українській (тест на ~1970 фразах)</div>
+    <div class="n"><b>0,1%</b>правильних фраз зачеплено помилково (UK / RU / EN, ~2000 фраз кожна)</div>
+    <div class="n"><b>~35 МБ</b>оперативної пам'яті в режимі очікування (реально виміряно, Диспетчер завдань)</div>
+  </div>
+</section>
+
+<section id="faq" class="faq wrap">
+  <h2>FAQ</h2>
+  <details>
+    <summary>Як увімкнути виправлення?</summary>
+    <p>Виділіть, затисніть клавішу під Esc і прокрутіть угору. Униз — повернути. Коротке натискання друкує символ як зазвичай —
+      звичайне набирання тексту нічим не порушується.</p>
+  </details>
+  <details>
+    <summary>Чи потрібні права адміністратора?</summary>
+    <p>Ні, встановлення йде лише для поточного користувача. Виняток — якщо цільове вікно (куди вставляється
+      текст) саме запущене від імені адміністратора: тоді вставлення в нього теж потребуватиме запустити Mislayed
+      з правами адміністратора.</p>
+  </details>
+  <details>
+    <summary>Програма бачить, що я друкую?</summary>
+    <p>Низькорівневий хук бачить фізичні натискання клавіш і коліщатко миші, щоб розпізнати жест, але не
+      зберігає й нікуди не надсилає сам текст. Вміст потрапляє в програму лише в момент жесту,
+      через копіювання виділеного фрагмента, і одразу ж обробляється локально.</p>
+  </details>
+  <details>
+    <summary>Чим це відрізняється від Punto Switcher або Caramba Switcher?</summary>
+    <p>Головна відмінність — робота без мережі й без запису набраного та чесна підтримка 38 мов (від української та російської до грецької, арабської й вірменської), зокрема вибір між
+      варіантами для справді неоднозначних слів. І жодного Яндекса. Подробиці — в таблиці порівняння вище.</p>
+  </details>
+  <details>
+    <summary>Чому іноді пропонується «інший варіант» замість виправлення?</summary>
+    <p>Українська «і» та російська «ы» фізично сидять на одній клавіші, і для деяких слів програма не може
+      впевнено обрати одне прочитання. У такому разі друга прокрутка поспіль у тому самому утриманні показує
+      альтернативу замість того, щоб мовчки вгадувати.</p>
+  </details>
+</section>
+
+<footer class="wrap">
+  <p>Mislayed · для особистого використання безкоштовно · <a href="https://github.com/Afonnis/Mislayed/blob/main/LICENSE">ліцензія</a> ·
+    <a href="https://github.com/Afonnis/Mislayed">GitHub</a> ·
+    <a href="https://github.com/Afonnis/Mislayed/security/policy">політика безпеки</a> ·
+    <a href="mailto:andreyka1afonnis@gmail.com">комерційна ліцензія: andreyka1afonnis@gmail.com</a> ·
+    <a href="../" lang="ru">по-русски</a> ·
+    <a href="../en/" lang="en">in English</a>
+  </p>
+</footer>
+
+<script src="../assets/demo-data.js" defer></script>
+<script src="../assets/demo.js" defer></script>
+</body>
+</html>

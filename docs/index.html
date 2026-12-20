@@ -7,6 +7,7 @@
 <meta name="description" content="Выделите, зажмите ё и прокрутите вверх. Вниз — вернуть. Бесплатная для личного использования утилита для Windows: 38 языков, без фоновой отправки текста куда-либо.">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="ru" href="./">
+<link rel="alternate" hreflang="uk" href="uk/">
 <link rel="icon" href="assets/app-icon.png">
 <style>
   :root {
@@ -117,6 +118,20 @@
   .numbers .n { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: .88rem; }
   .numbers .n b { display: block; font-size: 1.15rem; color: var(--text); }
 
+  /* Try-it box (assets/demo.js) */
+  .tryit textarea {
+    width: 100%; min-height: 96px; resize: vertical; font-family: Consolas, Menlo, monospace; font-size: 1.25rem;
+    background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .tryit textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tryit-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .tryit .hint, .tryit .note { color: var(--muted); font-size: .9rem; }
+  .tryit .note { margin: 12px 0 0; }
+  button.btn { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  button.btn.primary { background: var(--accent); }
+  .store-badge { display: inline-flex; align-items: center; }
+  .store-badge img { height: 52px; width: auto; display: block; }
+
   footer { padding: 30px 0 50px; color: var(--muted); font-size: .85rem; text-align: center; }
   footer a { color: var(--muted); }
 </style>
@@ -127,10 +142,12 @@
   <img src="assets/app-icon.png" alt="Mislayed">
   <span class="name">Mislayed</span>
   <nav>
+    <a href="#try">Попробовать</a>
     <a href="#trust">Доверие</a>
     <a href="#faq">FAQ</a>
     <a href="#limits">Ограничения</a>
     <a href="https://github.com/Afonnis/Mislayed">GitHub</a>
+    <a href="uk/" lang="uk">Українська</a>
     <a href="en/" lang="en">English</a>
   </nav>
 </header>
@@ -147,9 +164,7 @@
   <p class="reassure">Короткое нажатие печатает символ как обычно — жест реагирует только на удержание со скроллом.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://apps.microsoft.com/detail/9PL4FXVXJK74">
-      Установить из Microsoft Store <small>· бесплатно</small>
-    </a>
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9PL4FXVXJK74?mode=direct"><img src="assets/store-badge-ru.svg" alt="Скачать из Microsoft Store" width="191" height="52"></a>
     <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/releases/latest">Установщик (.exe) <small>· версия 3.1.0</small></a>
     <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">Что программа читает и хранит</a>
   </div>
@@ -165,6 +180,19 @@
   </div>
 </div>
 
+<section id="try" class="wrap">
+  <h2>Попробуйте прямо здесь</h2>
+  <div class="tryit card">
+    <textarea spellcheck="false" aria-label="Текст для исправления" placeholder="Наберите, например: Ghbdtn, rfr ltkf?"></textarea>
+    <div class="tryit-actions">
+      <button type="button" class="btn primary" data-fix>Исправить</button>
+      <button type="button" class="btn ghost" data-undo>Вернуть</button>
+      <span class="hint">или зажмите <code>ё</code> и прокрутите колесо прямо в поле — как в программе</span>
+    </div>
+    <p class="note">Упрощённое демо: только русский, украинский и английский и только частые слова. Программа знает 38 языков и разбирает любые слова.</p>
+  </div>
+</section>
+
 <section id="trust" class="wrap">
   <h2>Почему можно доверять</h2>
   <div class="grid3">
@@ -179,9 +207,9 @@
       <p>Программа сама не выходит в сеть. Проверка обновлений и «Сообщить об ошибке» открывают страницу в браузере только по вашему клику, а отчёт об ошибке уходит, только если вы сами нажмёте «Отправить» в форме. Ни фоновых проверок, ни телеметрии, ни истории набранного текста "на всякий случай".</p>
     </div>
     <div class="card">
-      <span class="badge">Честно</span>
-      <h3>Пока без цифровой подписи</h3>
-      <p>Сертификат подписи ещё не подключён, поэтому Windows SmartScreen может показать предупреждение о неизвестном издателе — нажмите «Подробнее» → «Выполнить в любом случае». Если включён Smart App Control и установщик заблокирован: правый клик по файлу → «Свойства» → отметьте «Разблокировать» → OK. Это ожидаемо для нового приложения без подписи, а не признак чего-то вредоносного; контрольная сумма установщика публикуется рядом с ним на странице релиза.</p>
+      <span class="badge">Проверено Microsoft</span>
+      <h3>Версия из Microsoft Store подписана</h3>
+      <p>Перед публикацией Microsoft проверил программу и подписал её своей подписью: Windows ставит её без предупреждений и обновляет сама. Установщик с GitHub пока без подписи — SmartScreen может предупредить о неизвестном издателе («Подробнее» → «Выполнить в любом случае»), а его контрольная сумма публикуется рядом с ним на странице релиза.</p>
     </div>
   </div>
 
@@ -204,11 +232,11 @@
   <table class="cmp">
     <tr><th></th><th>Mislayed</th><th>Punto Switcher</th><th>Caramba Switcher</th></tr>
     <tr><td>Языки</td><td class="yes">38, по установленным раскладкам</td><td>EN / RU / UK и ещё ~10</td><td>EN / RU (UK — не всегда)</td></tr>
-    <tr><td>Фоновая телеметрия / проверка обновлений</td><td class="yes">Только вручную по клику</td><td class="no">Есть автообновление</td><td class="no">Есть автообновление</td></tr>
+    <tr><td>Фоновая телеметрия / проверка обновлений</td><td class="yes">Сама в сеть не выходит; обновления — через Microsoft Store</td><td class="no">Есть автообновление</td><td class="no">Есть автообновление</td></tr>
     <tr><td>История набранного текста ("дневник")</td><td class="yes">Нет</td><td class="no">Есть (опционально)</td><td class="yes">Нет</td></tr>
     <tr><td>Выбор между вариантами для неоднозначных слов</td><td class="yes">Да, прокруткой</td><td class="no">Нет</td><td class="no">Нет</td></tr>
     <tr><td>Исправление случайного Caps Lock</td><td class="yes">Да</td><td class="no">Нет</td><td class="yes">Да</td></tr>
-    <tr><td>Метод распознавания</td><td>Статистическая модель букв + контекст фразы</td><td>Словарь</td><td>Словарь + свои правила</td></tr>
+    <tr><td>Метод распознавания</td><td>Модель букв для 38 языков + частые слова (рус/укр) + контекст фразы</td><td>Словарь</td><td>Словарь + свои правила</td></tr>
   </table>
   </div>
 </section>
@@ -216,20 +244,21 @@
 <section id="limits" class="limits wrap">
   <h2>Ограничения (честно, не замалчиваем)</h2>
   <ul>
-    <li><b>Без словаря.</b> Программа не хранит список "настоящих слов" языка — вместо этого она использует
-      статистическую модель букв (насколько вероятна каждая буква после двух предыдущих в каждом из 38 языков) и смотрит на фразу целиком. Это быстрее и не требует закачивать словари, но изредка
-      ошибается — чаще всего путает русский и украинский; тогда второй скролл переключает всю фразу
-      на другой язык.</li>
+    <li><b>Модель букв, а не словарь всех слов.</b> Для каждого из 38 языков программа знает, насколько вероятна
+      каждая буква после двух предыдущих, и смотрит на фразу целиком; для русского и украинского она ещё знает
+      около 12 000 самых частых слов каждого — по ним и различает два языка, которые делят почти все клавиши.
+      Изредка она всё же ошибается; тогда второй скролл переключает всю фразу на другой вариант.</li>
     <li><b>Отмена всегда под рукой.</b> Если правка оказалась неверной — прокрутка вниз (или Ctrl+Z) мгновенно
       возвращает исходный текст и запоминает, что это слово трогать больше не нужно.</li>
     <li><b>Для действительно неоднозначных слов — выбор, а не угадывание.</b> Когда модель не может уверенно
       выбрать между двумя прочтениями, программа не гадает: второй скролл подряд показывает другой вариант.</li>
   </ul>
   <div class="numbers">
-    <div class="n"><b>99,5%</b>русских фраз, набранных в английской раскладке, исправлены целиком с первого раза (тест на ~1970 фразах)</div>
-    <div class="n"><b>98,3%</b>украинских фраз исправлены целиком с первого раза, 99,3% — со второго (тест на ~1960 фразах)</div>
+    <div class="n"><b>99,6%</b>русских фраз, набранных в английской раскладке, исправлены целиком с первого раза (тест на ~1970 фразах)</div>
+    <div class="n"><b>99,1%</b>украинских фраз в английской раскладке исправлены целиком с первого раза, 99,4% — со второго (тест на ~1960 фразах)</div>
+    <div class="n"><b>99,7%</b>украинских фраз, набранных в русской раскладке, — и 99,6% русских в украинской (тест на ~1960 фразах)</div>
     <div class="n"><b>99,4%</b>белорусских фраз, набранных в английской раскладке, исправлены целиком (тест на ~1870 фразах)</div>
-    <div class="n"><b>0,1–0,3%</b>правильных фраз задеты по ошибке (RU / UK / EN, ~2000 фраз каждая)</div>
+    <div class="n"><b>0,1%</b>правильных фраз задеты по ошибке (RU / UK / EN, ~2000 фраз каждая)</div>
     <div class="n"><b>~35 МБ</b>оперативной памяти в режиме ожидания (реально измерено, Task Manager)</div>
   </div>
 </section>
@@ -274,5 +303,7 @@
   </p>
 </footer>
 
+<script src="assets/demo-data.js" defer></script>
+<script src="assets/demo.js" defer></script>
 </body>
 </html>

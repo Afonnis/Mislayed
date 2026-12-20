@@ -7,6 +7,7 @@
 <meta name="description" content="Select it, hold the key under Esc and scroll up - text typed in the wrong keyboard layout is fixed. Free-for-personal-use Windows app, 38 languages, nothing sent anywhere.">
 <link rel="alternate" hreflang="ru" href="../">
 <link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="uk" href="../uk/">
 <link rel="icon" href="../assets/app-icon.png">
 <style>
   :root {
@@ -117,6 +118,20 @@
   .numbers .n { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: .88rem; }
   .numbers .n b { display: block; font-size: 1.15rem; color: var(--text); }
 
+  /* Try-it box (assets/demo.js) */
+  .tryit textarea {
+    width: 100%; min-height: 96px; resize: vertical; font-family: Consolas, Menlo, monospace; font-size: 1.25rem;
+    background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .tryit textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tryit-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .tryit .hint, .tryit .note { color: var(--muted); font-size: .9rem; }
+  .tryit .note { margin: 12px 0 0; }
+  button.btn { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  button.btn.primary { background: var(--accent); }
+  .store-badge { display: inline-flex; align-items: center; }
+  .store-badge img { height: 52px; width: auto; display: block; }
+
   footer { padding: 30px 0 50px; color: var(--muted); font-size: .85rem; text-align: center; }
   footer a { color: var(--muted); }
 </style>
@@ -127,11 +142,13 @@
   <img src="../assets/app-icon.png" alt="Mislayed">
   <span class="name">Mislayed</span>
   <nav>
+    <a href="#try">Try it</a>
     <a href="#trust">Trust</a>
     <a href="#faq">FAQ</a>
     <a href="#limits">Limits</a>
     <a href="https://github.com/Afonnis/Mislayed">GitHub</a>
     <a href="../" lang="ru">Русский</a>
+    <a href="../uk/" lang="uk">Українська</a>
   </nav>
 </header>
 
@@ -147,9 +164,7 @@
   <p class="reassure">A short press still types the key as usual — the gesture only reacts to holding it while scrolling.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://apps.microsoft.com/detail/9PL4FXVXJK74">
-      Get it from the Microsoft Store <small>· free</small>
-    </a>
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9PL4FXVXJK74?mode=direct"><img src="../assets/store-badge-en.svg" alt="Get it from Microsoft" width="191" height="52"></a>
     <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/releases/latest">Installer (.exe) <small>· version 3.1.0</small></a>
     <a class="btn ghost" href="https://github.com/Afonnis/Mislayed/blob/main/PRIVACY.md">What it reads and stores</a>
   </div>
@@ -165,6 +180,19 @@
   </div>
 </div>
 
+<section id="try" class="wrap">
+  <h2>Try it right here</h2>
+  <div class="tryit card">
+    <textarea spellcheck="false" aria-label="Text to fix" placeholder="Type, for example: Ghbdtn, rfr ltkf?  or  руддщ цщкдв"></textarea>
+    <div class="tryit-actions">
+      <button type="button" class="btn primary" data-fix>Fix</button>
+      <button type="button" class="btn ghost" data-undo>Undo</button>
+      <span class="hint">or hold the <code>`</code> key and turn the wheel in the box — as in the app</span>
+    </div>
+    <p class="note">A simplified demo: English, Russian and Ukrainian only, and common words only. The app knows 38 languages and reads any word.</p>
+  </div>
+</section>
+
 <section id="trust" class="wrap">
   <h2>Why you can trust it</h2>
   <div class="grid3">
@@ -179,9 +207,9 @@
       <p>The program never goes online by itself. "Check for updates" and "Report a problem" open a page in your browser only when you click them, and a problem report is sent only if you press Submit in that form. No background checks, no telemetry, no history of what you typed.</p>
     </div>
     <div class="card">
-      <span class="badge">Honest</span>
-      <h3>Not code-signed yet</h3>
-      <p>Windows SmartScreen may warn about an unknown publisher — click "More info" → "Run anyway". If Smart App Control blocks the installer: right-click the file → Properties → tick "Unblock" → OK. That is expected for a new unsigned app, not a sign of anything malicious; the installer's checksum is published next to it on the release page.</p>
+      <span class="badge">Checked by Microsoft</span>
+      <h3>The Microsoft Store version is signed</h3>
+      <p>Microsoft checked the app before publishing it and signed it: Windows installs it without warnings and keeps it up to date. The installer on GitHub is not code-signed yet — SmartScreen may warn about an unknown publisher ("More info" → "Run anyway"); its checksum is published next to it on the release page.</p>
     </div>
   </div>
 
@@ -201,10 +229,10 @@
 <section id="limits" class="limits wrap">
   <h2>Limits (stated plainly)</h2>
   <ul>
-    <li><b>No dictionary.</b> Mislayed does not keep a list of "real words". It uses a statistical letter model
-      (how likely each letter is after the two before it, in each of 38 languages) and looks at the phrase as a
-      whole. That is fast and needs no word lists, but it is occasionally wrong — most often between Russian and
-      Ukrainian, which share nearly every key; then a second scroll switches the whole phrase to the other one.</li>
+    <li><b>A letter model, not a dictionary of every word.</b> For each of 38 languages Mislayed knows how likely
+      each letter is after the two before it, and looks at the phrase as a whole; for Russian and Ukrainian it also
+      knows about 12,000 of the most common words of each, which is how it tells apart two languages that share
+      nearly every key. It is still occasionally wrong; then a second scroll switches the whole phrase to the other reading.</li>
     <li><b>Undo is always at hand.</b> If a fix was wrong, scrolling down (or Ctrl+Z) puts the original back at once,
       and Mislayed remembers to leave that word alone from then on.</li>
     <li><b>A choice, not a guess, for genuinely ambiguous words.</b> When the model cannot pick between two
@@ -213,8 +241,9 @@
       layout, so text typed there without them cannot come back in full.</li>
   </ul>
   <div class="numbers">
-    <div class="n"><b>99.5%</b>of Russian sentences typed on the English layout fixed completely on the first scroll (~1970 sentences)</div>
-    <div class="n"><b>98.3%</b>of Ukrainian sentences fixed on the first scroll, 99.3% on the second (~1960 sentences)</div>
+    <div class="n"><b>99.6%</b>of Russian sentences typed on the English layout fixed completely on the first scroll (~1970 sentences)</div>
+    <div class="n"><b>99.1%</b>of Ukrainian sentences typed on the English layout fixed on the first scroll, 99.4% on the second (~1960 sentences)</div>
+    <div class="n"><b>99.7%</b>of Ukrainian sentences typed on the Russian layout fixed on the first scroll, and 99.6% of Russian ones typed on the Ukrainian layout</div>
     <div class="n"><b>99.2%</b>of English sentences typed on the Russian layout fixed completely (~2000 sentences)</div>
     <div class="n"><b>0.0–0.1%</b>of correct sentences changed by mistake (RU / UK / EN, ~2000 each)</div>
     <div class="n"><b>~35 MB</b>of memory while idle (measured in Task Manager)</div>
@@ -261,9 +290,12 @@
     <a href="https://github.com/Afonnis/Mislayed">GitHub</a> ·
     <a href="https://github.com/Afonnis/Mislayed/security/policy">security policy</a> ·
     <a href="mailto:andreyka1afonnis@gmail.com">commercial license: andreyka1afonnis@gmail.com</a> ·
-    <a href="../" lang="ru">по-русски</a>
+    <a href="../" lang="ru">по-русски</a> ·
+    <a href="../uk/" lang="uk">українською</a>
   </p>
 </footer>
 
+<script src="../assets/demo-data.js" defer></script>
+<script src="../assets/demo.js" defer></script>
 </body>
 </html>
