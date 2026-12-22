@@ -112,9 +112,10 @@ notification when this happens). In Remote Desktop the gesture is off by default
 **It changed a correct word.** Scroll down to undo - the word goes onto the exceptions list and is
 left alone from then on. Remove it from **Settings → Learned exceptions** if you change your mind.
 
-**How do I uninstall it?** Windows Settings → Apps → Installed apps → Mislayed → Uninstall. Tick
-the box in the uninstaller to delete your settings and learned exceptions too; otherwise they stay
-in `%APPDATA%\Mislayed`.
+**How do I uninstall it?** Windows Settings → Apps → Installed apps → Mislayed → Uninstall. If
+you used `MislayedSetup.exe`, tick "Also delete settings and the log file" in the uninstaller to
+delete your settings, learned exceptions and log too; otherwise they stay on your computer.
+[PRIVACY.md](PRIVACY.md#what-it-stores) lists the files and where they are.
 
 **It used to be called LayFlip (and before that, Layout Fixer Desktop).** Installing Mislayed over
 either moves your settings and exceptions across and removes the old program.
