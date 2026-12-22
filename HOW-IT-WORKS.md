@@ -196,11 +196,13 @@ never saw (Tatoeba), typed on the wrong layout key for key:
 
 | | Sentences fixed completely | Correct sentences changed by mistake |
 |---|---|---|
-| Russian typed on English | 99.5% (97.5% with punctuation) | 0.1% |
-| Ukrainian typed on English | 98.3% (96.7% with punctuation) | 0.0% |
-| English typed on Russian | 99.2% (99.0% with punctuation) | 0.0% |
-| Ukrainian typed on Russian | 94.9% (99.9% with the second scroll) | 0.0% |
-| Russian typed on Ukrainian | 97.8% (99.9% with the second scroll) | 0.1% |
+| Russian typed on English | 99.6% (97.5%* with punctuation) | 0.1% |
+| Ukrainian typed on English | 99.1% (96.7%* with punctuation) | 0.0% |
+| English typed on Russian | 99.2% (99.0%* with punctuation) | 0.0% |
+| Ukrainian typed on Russian | 99.7% (99.9%* with the second scroll) | 0.0% |
+| Russian typed on Ukrainian | 99.6% (99.9%* with the second scroll) | 0.1% |
+
+\* Measured before 3.1.0, which changed how Russian and Ukrainian are told apart; not published again since.
 
 The other languages, each measured with its layout installed next to Russian, Ukrainian and
 English (the numbers above stay within a few tenths with any of them):
@@ -264,7 +266,8 @@ too little for the letter model to overrule what was typed). The model was also 
 of common names, patronymics and surnames (compiled for this project), so longer runs of names - "Агафонова
 Крыстына Выталыъвна" - convert on the first scroll.
 
-Counting the second scroll as well: 99.7% / 99.3% / 99.7%. Mixed selections - a sentence on
+Counting the second scroll as well, Ukrainian typed on English comes to 99.4%; Russian typed on
+English and English typed on Russian were both at 99.7% before 3.1.0. Mixed selections - a sentence on
 the wrong layout with a correctly typed English name in it, or one typed right at the start and
 wrong at the end - are fixed completely in 98-99.9% of cases. The history of every
 change is in [CHANGELOG.md](CHANGELOG.md).
