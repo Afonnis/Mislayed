@@ -86,7 +86,7 @@ Slovak, Dutch, Swedish, Danish, Norwegian, Finnish, Hungarian, Romanian, Lithuan
 Estonian, Icelandic, Croatian, Turkish, Hebrew, Arabic, Persian, Armenian and Georgian.
 
 For Russian, Ukrainian and English typed in each other's layouts, 99.1-99.7% of real sentences come
-out completely right on the first scroll and 99.4-99.9% counting the second (Ukrainian typed on the
+out completely right on the first scroll and 99.3-99.9% counting the second (Ukrainian typed on the
 Russian layout differs only in і/ы, є/э, ї/ъ and occasionally needs it), and correct text is changed by
 mistake in at most 0.1% of sentences. Per-language numbers and how they are measured:
 [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).

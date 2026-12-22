@@ -196,35 +196,35 @@ never saw (Tatoeba), typed on the wrong layout key for key:
 
 | | Sentences fixed completely | Correct sentences changed by mistake |
 |---|---|---|
-| Russian typed on English | 99.6% (97.5%* with punctuation) | 0.1% |
-| Ukrainian typed on English | 99.1% (96.7%* with punctuation) | 0.0% |
-| English typed on Russian | 99.2% (99.0%* with punctuation) | 0.0% |
-| Ukrainian typed on Russian | 99.7% (99.9%* with the second scroll) | 0.0% |
-| Russian typed on Ukrainian | 99.6% (99.9%* with the second scroll) | 0.1% |
-
-\* Measured before 3.1.0, which changed how Russian and Ukrainian are told apart; not published again since.
+| Russian typed on English | 99.6% (98.0% with punctuation) | 0.1% |
+| Ukrainian typed on English | 99.1% (97.5% with punctuation) | 0.1% |
+| English typed on Russian | 99.2% (99.0% with punctuation) | 0.0% |
+| Ukrainian typed on Russian | 99.7% (99.9% with the second scroll) | 0.1% |
+| Russian typed on Ukrainian | 99.6% (99.9% with the second scroll) | 0.1% |
 
 The other languages, each measured with its layout installed next to Russian, Ukrainian and
-English (the numbers above stay within a few tenths with any of them):
+English. The numbers above stay within a point with any of them, except next to Belarusian, Tatar,
+Kazakh or Kyrgyz: there Ukrainian typed on Russian is fixed in 94.0-94.9% of sentences and Russian
+typed on Ukrainian in 97.6-97.8%, and next to Belarusian, Ukrainian typed on English in 97.5%:
 
 | Language (layout) | Typed on English | Typed on Russian | Correct text changed |
 |---|---|---|---|
 | Belarusian | 99.4% | 98.0% | 0.1% |
 | Bulgarian (Phonetic) | 94.7% | 98.3% | 0.2% |
 | Serbian (Cyrillic) | 93.1% | 97.6% | 0.3% |
-| Macedonian | 93.2% | 96.0% | 0.3% |
-| Greek | 96.3% | 92.4% | 0.0% |
+| Macedonian | 92.8% | 95.5% | 0.3% |
+| Greek | 96.3% | 98.9% | 0.0% |
 | German | 98.4% | 99.3% | 0.0% |
-| French (AZERTY) | 99.2% | 99.5% | 0.0% |
+| French (AZERTY) | 99.5% | 99.6% | 0.0% |
 | Polish (Programmers) | 98.3% | 90.9% | 0.1% |
-| Spanish | 99.2% | 95.7% | 0.0% |
+| Spanish | 99.2% | 99.5% | 0.0% |
 | Italian | 94.8% | 99.7% | 0.0% |
-| Portuguese (Brazilian ABNT) | 99.1% | 98.1% | 0.0% |
+| Portuguese (Brazilian ABNT) | 99.1% | 99.5% | 0.0% |
 | Czech | 98.9% | 99.2% | 0.0% |
 | Dutch | 99.8% | 99.5% | 0.0% |
-| Swedish | 99.3% | 98.9% | 0.1% |
-| Danish | 98.8% | 99.2% | 0.1% |
-| Norwegian (Bokmål) | 98.5% | 99.3% | 0.0% |
+| Swedish | 99.3% | 99.1% | 0.1% |
+| Danish | 98.8% | 99.3% | 0.1% |
+| Norwegian (Bokmål) | 98.5% | 99.4% | 0.0% |
 | Finnish | 99.2% | 99.8% | 0.0% |
 | Hungarian | 98.7% | 99.1% | 0.0% |
 | Romanian (Legacy) | 99.8% | 99.2% | 0.0% |
@@ -243,9 +243,9 @@ English (the numbers above stay within a few tenths with any of them):
 | Persian (Standard) | 93.5% | 97.0% | 0.2% |
 | Hebrew | 93.5% | 96.2% | 0.1% |
 | Armenian (Eastern) | 92.4% | 97.0% | 1.6% |
-| Armenian (Phonetic) | 94.2% | 96.8% | 0.8% |
+| Armenian (Phonetic) | 94.2% | 96.8% | 0.7% |
 | Georgian | 98.9% | 99.4% | 0.0% |
-| Georgian (QWERTY) | 94.3% | 95.8% | 0.3% |
+| Georgian (QWERTY) | 94.3% | 96.2% | 0.3% |
 
 \* Kyrgyz ң ө ү have no key on the English layout, so most Kyrgyz sentences cannot be typed there
 in full; on the Russian layout, where Kyrgyz is usually typed, 98.5%. Kazakh, Kyrgyz and Mongolian
@@ -266,8 +266,7 @@ too little for the letter model to overrule what was typed). The model was also 
 of common names, patronymics and surnames (compiled for this project), so longer runs of names - "Агафонова
 Крыстына Выталыъвна" - convert on the first scroll.
 
-Counting the second scroll as well, Ukrainian typed on English comes to 99.4%; Russian typed on
-English and English typed on Russian were both at 99.7% before 3.1.0. Mixed selections - a sentence on
+Counting the second scroll as well: 99.7% / 99.3% / 99.7%. Mixed selections - a sentence on
 the wrong layout with a correctly typed English name in it, or one typed right at the start and
 wrong at the end - are fixed completely in 98-99.9% of cases. The history of every
 change is in [CHANGELOG.md](CHANGELOG.md).
