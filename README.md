@@ -10,7 +10,7 @@ it's fixed.** A small, free Windows tray app for anyone who switches between key
 - 38 languages, from Russian, Ukrainian and Kazakh to German, French, Greek, Hebrew, Arabic,
   Armenian and Georgian - whichever keyboard layouts you have installed in Windows.
 - Changes only the words that need it: in `Hello ghbdtn` only the second word is fixed.
-- No admin rights, no network access, no telemetry. Free for personal use ([license](LICENSE)).
+- No admin rights, no network access, no telemetry. Free for one person, at home and at work ([license](LICENSE)).
 
 ## Download
 
@@ -128,8 +128,8 @@ either moves your settings and exceptions across and removes the old program.
 
 ## License
 
-Free for personal, non-commercial use. Using Mislayed for work - a business, an employer, clients -
-needs a commercial license; you can try it for 30 days first. The full text is in
+Free for one person, at home and at work. An organization that installs Mislayed for its people or
+requires them to use it needs a commercial license; it can try it for 30 days first. The full text is in
 [LICENSE](LICENSE) ([по-русски](LICENSE.ru.txt)). Versions released before 17 October 2026 were
 published under the MIT License.
 
