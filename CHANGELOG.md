@@ -4,6 +4,15 @@ What changed for people using Mislayed (called LayFlip until 3.0), newest first.
 version are on the [releases page](https://github.com/Afonnis/Mislayed/releases); accuracy numbers come from the benchmark
 described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
 
+## 3.2.0 - 2026-12-22
+
+- **German and Turkish typed on the English layout are fixed more often.** Their layouts share
+  almost every key with English (German swaps Y and Z), so Mislayed now also knows the most common
+  words of English, German, Italian, Croatian and Turkish and lets the words of the phrase decide:
+  "Wir leben im Yeitalter" becomes "Zeitalter". German typed on the English layout comes out right
+  on the first scroll in 98.4% of sentences (was 97.2%), Turkish in 98.2% (was 96.7%). Correctly
+  typed text is changed no more often than before.
+
 ## 3.1.0 - 2026-12-20
 
 - **Russian or Ukrainian is now told apart by the words, not just the letters.** The two languages

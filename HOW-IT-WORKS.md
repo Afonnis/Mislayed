@@ -161,6 +161,10 @@ selection as a whole:
   share most keys), and letters that leave only one of them settle it; text that already reads
   as one of them is kept unless another reading is clearly better; otherwise the second scroll
   offers the runner-up.
+- Where two layouts share almost every key, the words decide: Mislayed knows the most common words
+  of Russian, Ukrainian, English, German, Italian, Croatian and Turkish, and when the readings
+  differ, the one with more known words wins ("было" not "біло"; German "zehn" typed on the English
+  layout, where Y and Z swap, not "yehn"). A tie is left to the letter model.
 - Words that are nothing but punctuation keys on an English layout - Ukrainian "є" ("'"),
   "її" ("]]"), the particle "б" (",") - are read from the language around them, and a short
   word left over in an otherwise converted selection follows it.
@@ -208,11 +212,11 @@ English (the numbers above stay within a few tenths with any of them):
 | Serbian (Cyrillic) | 93.1% | 97.6% | 0.3% |
 | Macedonian | 93.2% | 96.0% | 0.3% |
 | Greek | 96.3% | 92.4% | 0.0% |
-| German | 97.2% | 99.3% | 0.0% |
+| German | 98.4% | 99.3% | 0.0% |
 | French (AZERTY) | 99.2% | 99.5% | 0.0% |
 | Polish (Programmers) | 98.3% | 90.9% | 0.1% |
 | Spanish | 99.2% | 95.7% | 0.0% |
-| Italian | 94.8% | 99.6% | 0.1% |
+| Italian | 94.8% | 99.7% | 0.0% |
 | Portuguese (Brazilian ABNT) | 99.1% | 98.1% | 0.0% |
 | Czech | 98.9% | 99.2% | 0.0% |
 | Dutch | 99.8% | 99.5% | 0.0% |
@@ -226,9 +230,9 @@ English (the numbers above stay within a few tenths with any of them):
 | Lithuanian | 99.6% | 99.9% | 0.0% |
 | Latvian (Standard) | 98.9% | 87.4% | 0.0% |
 | Icelandic | 99.2% | 99.0% | 0.0% |
-| Croatian | 96.5% | 99.0% | 0.0% |
+| Croatian | 96.5% | 98.8% | 0.0% |
 | Estonian | 99.7% | 99.8% | 0.0% |
-| Turkish (Q) | 96.7% | 98.1% | 0.1% |
+| Turkish (Q) | 98.2% | 99.5% | 0.1% |
 | Tatar | 98.9% | 99.9% | 0.1% |
 | Kazakh | 99.3% | 99.8% | 0.1% |
 | Kyrgyz | 52.2%* | 98.5% | 0.1% |
