@@ -26,7 +26,14 @@ On your computer only, in your user profile:
 - `%LOCALAPPDATA%\Mislayed\mislayed.log` - a log with event types and character counts, never the
   text itself, unless you turn on the verbose log in the settings; it is limited to 512 KB.
 
-Uninstalling removes the program and its shortcuts. The files above stay until you delete them.
+If you installed Mislayed with `MislayedSetup.exe`, uninstalling removes the program and its
+shortcuts. The files above stay unless you tick "Also delete settings and the log file" in the
+uninstaller; the box is not ticked by default. If you chose your own installation folder, the log
+stays even then, and you can delete it by hand.
+
+If you installed Mislayed from the Microsoft Store, Windows keeps the files the program creates in the
+app's private folder and deletes them when you uninstall it. Files left by an earlier
+`MislayedSetup.exe` installation are not deleted.
 
 ## Network
 
