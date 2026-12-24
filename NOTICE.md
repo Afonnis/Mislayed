@@ -11,6 +11,11 @@ sentences, which tell apart languages whose layouts share almost every key.
 - **[Mozilla Common Voice](https://commonvoice.mozilla.org)** sentences, dedicated to the public
   domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) - used, together with
   Tatoeba, for Kazakh, Kyrgyz and Mongolian.
+- **[FrequencyWords](https://github.com/hermitdave/FrequencyWords)** by Hermit Dave - Croatian word
+  counts from OpenSubtitles, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) - used, together with Tatoeba, for
+  the Croatian word list, which is published under the same licence in
+  [word-lists/hr.txt](word-lists/README.md).
 - **Keyboard layout tables** were read from the layouts that ship with Windows on the author's own
   machine.
 
