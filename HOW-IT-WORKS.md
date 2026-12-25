@@ -162,9 +162,16 @@ selection as a whole:
   as one of them is kept unless another reading is clearly better; otherwise the second scroll
   offers the runner-up.
 - Where two layouts share almost every key, the words decide: Mislayed knows the most common words
-  of Russian, Ukrainian, English, German, Italian, Croatian and Turkish, and when the readings
-  differ, the one with more known words wins ("было" not "біло"; German "zehn" typed on the English
-  layout, where Y and Z swap, not "yehn"). A tie is left to the letter model.
+  of Russian, Ukrainian, Belarusian, English, German, Italian, Croatian and Turkish, and when the
+  readings differ, the one with more known words wins ("было" not "біло"; German "zehn" typed on the
+  English layout, where Y and Z swap, not "yehn"). A tie is left to the letter model. A layout
+  without a list of its own (Kazakh, Kyrgyz, Tatar) does not get in the way when it reads the text
+  just like one that has one.
+- A word its own language's list does not know follows the rest of a converted selection: Serbian,
+  Macedonian and Georgian typed on the English layout look transliterated ("konflikt", "simartive"),
+  and what is left of a Polish or Latvian word typed on the Russian layout without its AltGr letters
+  ("mj" for "mój") is converted with the words around it. A word the English list knows - typed in
+  English on purpose - stays.
 - Words that are nothing but punctuation keys on an English layout - Ukrainian "є" ("'"),
   "її" ("]]"), the particle "б" (",") - are read from the language around them, and a short
   word left over in an otherwise converted selection follows it.
@@ -175,7 +182,9 @@ selection as a whole:
 - Keys that are punctuation on one layout and a letter on the other (б ю ж э х ъ ё) are read
   from context: "levf. jy" is "думаю он", but "Ghbdtn, rfr ltkf." stays "Привет, как дела.".
   A Russian sentence typed key for key ends in "/" and puts its commas on "?" - both are fixed
-  when the selection shows it was typed that way.
+  when the selection shows it was typed that way. On other layouts that have letters on those keys
+  (Hebrew, Persian, Arabic, Bulgarian, Serbian...) they are always letters: "kvjkh;" is "להחליף",
+  "iyi'i" is "изићи".
 
 When it cannot decide, it leaves the word alone rather than guessing (see "Trying another
 reading," above, for the case where it instead offers a choice).
@@ -196,56 +205,55 @@ never saw (Tatoeba), typed on the wrong layout key for key:
 
 | | Sentences fixed completely | Correct sentences changed by mistake |
 |---|---|---|
-| Russian typed on English | 99.6% (98.0% with punctuation) | 0.1% |
-| Ukrainian typed on English | 99.1% (97.5% with punctuation) | 0.1% |
-| English typed on Russian | 99.2% (99.0% with punctuation) | 0.0% |
+| Russian typed on English | 99.7% (98.1% with punctuation) | 0.0% |
+| Ukrainian typed on English | 99.3% (97.8% with punctuation) | 0.1% |
+| English typed on Russian | 99.5% (99.3% with punctuation) | 0.0% |
 | Ukrainian typed on Russian | 99.7% (99.9% with the second scroll) | 0.1% |
-| Russian typed on Ukrainian | 99.6% (99.9% with the second scroll) | 0.1% |
+| Russian typed on Ukrainian | 99.6% (99.9% with the second scroll) | 0.0% |
 
 The other languages, each measured with its layout installed next to Russian, Ukrainian and
-English. The numbers above stay within a point with any of them, except next to Belarusian, Tatar,
-Kazakh or Kyrgyz: there Ukrainian typed on Russian is fixed in 94.0-94.9% of sentences and Russian
-typed on Ukrainian in 97.6-97.8%, and next to Belarusian, Ukrainian typed on English in 97.5%:
+English. The numbers above stay within about a point with any of them (the lowest: Ukrainian typed
+on Russian next to Tatar, 98.7%):
 
 | Language (layout) | Typed on English | Typed on Russian | Correct text changed |
 |---|---|---|---|
-| Belarusian | 99.4% | 98.0% | 0.1% |
-| Bulgarian (Phonetic) | 94.7% | 98.3% | 0.2% |
-| Serbian (Cyrillic) | 93.1% | 97.6% | 0.3% |
-| Macedonian | 92.8% | 95.5% | 0.3% |
-| Greek | 96.3% | 98.9% | 0.0% |
-| German | 98.4% | 99.3% | 0.0% |
-| French (AZERTY) | 99.5% | 99.6% | 0.0% |
-| Polish (Programmers) | 98.3% | 90.9% | 0.1% |
+| Belarusian | 99.4% | 99.1% | 0.1% |
+| Bulgarian (Phonetic) | 99.4% | 98.3% | 0.2% |
+| Serbian (Cyrillic) | 97.9% | 98.6% | 0.2% |
+| Macedonian | 97.8% | 97.4% | 0.3% |
+| Greek | 98.5% | 99.7% | 0.0% |
+| German | 98.4% | 99.5% | 0.0% |
+| French (AZERTY) | 99.5% | 99.8% | 0.0% |
+| Polish (Programmers) | 98.3% | 96.5% | 0.1% |
 | Spanish | 99.2% | 99.5% | 0.0% |
-| Italian | 94.8% | 99.7% | 0.0% |
-| Portuguese (Brazilian ABNT) | 99.1% | 99.5% | 0.0% |
-| Czech | 98.9% | 99.2% | 0.0% |
-| Dutch | 99.8% | 99.5% | 0.0% |
-| Swedish | 99.3% | 99.1% | 0.1% |
-| Danish | 98.8% | 99.3% | 0.1% |
-| Norwegian (Bokmål) | 98.5% | 99.4% | 0.0% |
+| Italian | 99.3% | 99.8% | 0.0% |
+| Portuguese (Brazilian ABNT) | 99.1% | 99.6% | 0.0% |
+| Czech | 98.9% | 99.9% | 0.0% |
+| Dutch | 99.8% | 99.8% | 0.0% |
+| Swedish | 99.3% | 99.7% | 0.1% |
+| Danish | 98.8% | 99.6% | 0.1% |
+| Norwegian (Bokmål) | 98.5% | 99.7% | 0.0% |
 | Finnish | 99.2% | 99.8% | 0.0% |
-| Hungarian | 98.7% | 99.1% | 0.0% |
+| Hungarian | 98.7% | 99.2% | 0.0% |
 | Romanian (Legacy) | 99.8% | 99.2% | 0.0% |
-| Slovak | 98.8% | 99.4% | 0.0% |
-| Lithuanian | 99.6% | 99.9% | 0.0% |
-| Latvian (Standard) | 98.9% | 87.4% | 0.0% |
-| Icelandic | 99.2% | 99.0% | 0.0% |
-| Croatian | 96.5% | 98.8% | 0.0% |
-| Estonian | 99.7% | 99.8% | 0.0% |
+| Slovak | 98.8% | 99.8% | 0.0% |
+| Lithuanian | 99.6% | 100.0% | 0.0% |
+| Latvian (Standard) | 98.9% | 96.4% | 0.0% |
+| Icelandic | 99.2% | 99.4% | 0.0% |
+| Croatian | 98.2% | 99.3% | 0.0% |
+| Estonian | 99.7% | 100.0% | 0.0% |
 | Turkish (Q) | 98.2% | 99.5% | 0.1% |
-| Tatar | 98.9% | 99.9% | 0.1% |
-| Kazakh | 99.3% | 99.8% | 0.1% |
-| Kyrgyz | 52.2%* | 98.5% | 0.1% |
-| Mongolian (Cyrillic) | 98.2% | 96.5% | 0.1% |
-| Arabic (101) | 95.6% | 96.4% | 0.2% |
-| Persian (Standard) | 93.5% | 97.0% | 0.2% |
-| Hebrew | 93.5% | 96.2% | 0.1% |
-| Armenian (Eastern) | 92.4% | 97.0% | 1.6% |
-| Armenian (Phonetic) | 94.2% | 96.8% | 0.7% |
-| Georgian | 98.9% | 99.4% | 0.0% |
-| Georgian (QWERTY) | 94.3% | 96.2% | 0.3% |
+| Tatar | 99.7% | 99.9% | 0.1% |
+| Kazakh | 99.4% | 99.8% | 0.1% |
+| Kyrgyz | 79.4%* | 98.5% | 0.1% |
+| Mongolian (Cyrillic) | 99.5% | 96.6% | 0.1% |
+| Arabic (101) | 98.3% | 97.9% | 0.2% |
+| Persian (Standard) | 98.7% | 99.4% | 0.2% |
+| Hebrew | 94.4% | 98.6% | 0.1% |
+| Armenian (Eastern) | 98.6% | 98.9% | 1.6% |
+| Armenian (Phonetic) | 98.0% | 98.6% | 0.6% |
+| Georgian | 99.9% | 100.0% | 0.0% |
+| Georgian (QWERTY) | 99.4% | 97.8% | 0.3% |
 
 \* Kyrgyz ң ө ү have no key on the English layout, so most Kyrgyz sentences cannot be typed there
 in full; on the Russian layout, where Kyrgyz is usually typed, 98.5%. Kazakh, Kyrgyz and Mongolian
@@ -266,7 +274,7 @@ too little for the letter model to overrule what was typed). The model was also 
 of common names, patronymics and surnames (compiled for this project), so longer runs of names - "Агафонова
 Крыстына Выталыъвна" - convert on the first scroll.
 
-Counting the second scroll as well: 99.7% / 99.3% / 99.7%. Mixed selections - a sentence on
+Counting the second scroll as well: 99.8% / 99.5% / 99.8%. Mixed selections - a sentence on
 the wrong layout with a correctly typed English name in it, or one typed right at the start and
 wrong at the end - are fixed completely in 98-99.9% of cases. The history of every
 change is in [CHANGELOG.md](CHANGELOG.md).

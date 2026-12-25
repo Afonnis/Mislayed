@@ -4,6 +4,26 @@ What changed for people using Mislayed (called LayFlip until 3.0), newest first.
 version are on the [releases page](https://github.com/Afonnis/Mislayed/releases); accuracy numbers come from the benchmark
 described in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#accuracy).
 
+## 3.3.0 - 2026-12-25
+
+- **Many more languages are fixed on the first scroll.** Typed on the English layout: Bulgarian
+  (Phonetic) now comes out right in 99.4% of sentences (was 94.7%), Italian 99.3% (94.8%), Georgian
+  (QWERTY) 99.4% (94.3%), Persian 98.7% (93.5%), Armenian 98.6% (92.4%), Arabic 98.3% (95.6%),
+  Serbian 97.9% (93.1%), Macedonian 97.8% (92.8%). Typed on the Russian layout: Polish 96.5%
+  (90.9%), Latvian 96.4% (87.4%). Letters on punctuation keys (Hebrew "ף" and Persian "ک" on ";",
+  Serbian "ћ" on the apostrophe, Italian "ò") are read as letters, words left over in an otherwise
+  converted sentence follow it, and what is left of a word whose AltGr letters the Russian layout
+  could not type ("mj" for Polish "mój") comes back with it.
+- **Russian and Ukrainian keep working with more layouts installed.** With the Belarusian, Kazakh,
+  Kyrgyz or Tatar layout next to them, Ukrainian typed on the Russian layout was fixed in only
+  94-95% of sentences; now 98.7-99.7%, as without them. Mislayed now knows the most common
+  Belarusian words too, and a bigger list of Croatian ones.
+- With English-layout punctuation, "gkz;" is now "пляж", not "пля;" (";" is "ж" on the Russian
+  and Ukrainian layouts).
+
+The Croatian word list is made partly from FrequencyWords counts (CC BY-SA 4.0) and is published
+under that licence in [word-lists/hr.txt](word-lists/README.md).
+
 ## 3.2.0 - 2026-12-22
 
 - **German and Turkish typed on the English layout are fixed more often.** Their layouts share
